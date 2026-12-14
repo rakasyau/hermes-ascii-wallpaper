@@ -59,10 +59,10 @@ const LEGACY_THEME_ALIAS = {
 }
 
 const CATEGORIES = [
-  { id: 'ocean', label: 'Samudra & Air' },
-  { id: 'sky', label: 'Kota, Alam & Cahaya' },
-  { id: 'space', label: 'Kosmos & Kode' },
-  { id: 'light', label: 'Minimal & Terang' }
+  { id: 'ocean', label: 'Ocean & Water' },
+  { id: 'sky', label: 'City, Nature & Light' },
+  { id: 'space', label: 'Cosmos & Code' },
+  { id: 'light', label: 'Minimal & Light' }
 ]
 const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]))
 
@@ -81,22 +81,22 @@ const GLYPHS = [
 ]
 
 const SCALES = [
-  { id: 'fine', label: 'Halus', cellPx: 11 },
+  { id: 'fine', label: 'Fine', cellPx: 11 },
   { id: 'normal', label: 'Normal', cellPx: 14 },
-  { id: 'chunky', label: 'Besar', cellPx: 18 }
+  { id: 'chunky', label: 'Large', cellPx: 18 }
 ]
 
 const INTENSITIES = [
-  { id: 'subtle', label: 'Halus', gain: 0.62 },
-  { id: 'balanced', label: 'Seimbang', gain: 0.88 },
-  { id: 'vivid', label: 'Kontras', gain: 1.0 }
+  { id: 'subtle', label: 'Subtle', gain: 0.62 },
+  { id: 'balanced', label: 'Balanced', gain: 0.88 },
+  { id: 'vivid', label: 'Vivid', gain: 1.0 }
 ]
 
 const FILTER_TABS = [
-  { id: 'all', label: 'Semua' },
-  { id: 'favorites', label: '★ Favorit' },
-  { id: 'dark', label: 'Gelap' },
-  { id: 'light', label: 'Terang' }
+  { id: 'all', label: 'All' },
+  { id: 'favorites', label: '★ Favorites' },
+  { id: 'dark', label: 'Dark' },
+  { id: 'light', label: 'Light' }
 ]
 
 const THEMES = [
@@ -105,7 +105,7 @@ const THEMES = [
     name: 'Abyssal Whale',
     category: 'ocean',
     light: false,
-    tags: 'ocean whale laut dalam biru cyan apple glass default',
+    tags: 'ocean whale deep sea blue cyan apple glass default',
     sky: '#040c16',
     horizon: '#061a2d',
     abyss: '#030811',
@@ -124,7 +124,7 @@ const THEMES = [
     name: 'Biolum Swell',
     category: 'ocean',
     light: false,
-    tags: 'waves ocean ombak laut malam cyan teal',
+    tags: 'waves ocean sea night cyan teal',
     sky: '#030a12',
     horizon: '#051f2c',
     abyss: '#04121b',
@@ -162,7 +162,7 @@ const THEMES = [
     name: 'Pelagic Jellyfish',
     category: 'ocean',
     light: false,
-    tags: 'jellyfish ubur ubur laut dalam ungu violet ocean',
+    tags: 'jellyfish deep sea purple violet ocean bioluminescent',
     sky: '#09091c',
     horizon: '#141738',
     abyss: '#060714',
@@ -181,7 +181,7 @@ const THEMES = [
     name: 'Neon Monsoon',
     category: 'sky',
     light: false,
-    tags: 'rain hujan city kota cyberpunk malam neon',
+    tags: 'rain monsoon city skyscrapers skyline cyberpunk night neon',
     sky: '#080d1a',
     horizon: '#121d38',
     abyss: '#060912',
@@ -200,7 +200,7 @@ const THEMES = [
     name: 'Firefly Hollow',
     category: 'sky',
     light: false,
-    tags: 'forest hutan kunang kunang alam malam cozy',
+    tags: 'forest woods fireflies nature night cozy',
     sky: '#07140f',
     horizon: '#10261b',
     abyss: '#040c08',
@@ -238,7 +238,7 @@ const THEMES = [
     name: 'Terminal Cascade',
     category: 'space',
     light: false,
-    tags: 'matrix kode hujan digital hacker green katakana',
+    tags: 'matrix code rain digital hacker green katakana',
     sky: '#020b05',
     horizon: '#051a0c',
     abyss: '#010703',
@@ -295,7 +295,7 @@ const THEMES = [
     name: 'Sakura Breeze',
     category: 'light',
     light: true,
-    tags: 'sakura bunga jepang pink terang cerah musim semi light',
+    tags: 'sakura cherry blossom japan pink spring light bright',
     sky: '#faeaf0',
     horizon: '#fdf4f7',
     abyss: '#f6dfe8',
@@ -314,7 +314,7 @@ const THEMES = [
     name: 'Morning Mist',
     category: 'light',
     light: true,
-    tags: 'clouds awan kabut minimal terang bersih putih biru light',
+    tags: 'clouds mist fog minimal clean white blue light',
     sky: '#ebf2f7',
     horizon: '#f7fbfe',
     abyss: '#dce9f2',
@@ -656,45 +656,184 @@ const SCENE_RENDERERS = {
   },
 
   'neon-monsoon': {
-    sample(x, y, t, aspect, _s, out, col, row) {
-      // Procedural distant skyline along lower half
-      const bSlot = Math.floor(x * 7.2)
-      const hRand = hash2(bSlot, 42)
-      const bTop = 0.44 + hRand * 0.28
-      const bRight = fract(x * 7.2)
-      if (y > bTop && y < 0.90 && bRight > 0.08 && bRight < 0.92) {
-        const winX = fract(x * 28.8)
-        const winY = fract(y * 34.0)
-        const isWin = winX > 0.25 && winX < 0.72 && winY > 0.25 && winY < 0.72
-        if (isWin && hash2(Math.floor(x * 28.8), Math.floor(y * 34.0)) > 0.42) {
-          const glowNeon = hash2(bSlot, 99) > 0.55
+    prep(s, _t, aspect) {
+      if (s.aspect === aspect && s.fgBuildings) return
+      s.aspect = aspect
+      // Background silhouette towers sitting behind foreground gaps
+      s.bgBuildings = [
+        { x0: 0.055 * aspect, x1: 0.145 * aspect, top: 0.21, neon: 2, seed: 11 },
+        { x0: 0.190 * aspect, x1: 0.295 * aspect, top: 0.28, neon: 3, seed: 23 },
+        { x0: 0.310 * aspect, x1: 0.415 * aspect, top: 0.37, neon: 2, seed: 37 },
+        { x0: 0.480 * aspect, x1: 0.595 * aspect, top: 0.34, neon: 4, seed: 53 },
+        { x0: 0.625 * aspect, x1: 0.725 * aspect, top: 0.24, neon: 3, seed: 67 },
+        { x0: 0.740 * aspect, x1: 0.855 * aspect, top: 0.30, neon: 2, seed: 79 },
+        { x0: 0.865 * aspect, x1: 0.960 * aspect, top: 0.27, neon: 3, seed: 97 }
+      ]
+      // Foreground skyscrapers with crisp borders, stepped crowns, rooftop signs, and masts
+      s.fgBuildings = [
+        { x0: 0.012 * aspect, x1: 0.105 * aspect, top: 0.29, crownTop: 0.24, crownPad: 0.022 * aspect, antX: 0.058 * aspect, antTop: 0.14, neon: 2, win: 4, seed: 101 },
+        { x0: 0.118 * aspect, x1: 0.228 * aspect, top: 0.38, crownTop: 0.33, crownPad: 0.026 * aspect, antX: 0.173 * aspect, antTop: 0.24, neon: 3, win: 4, seed: 113 },
+        { x0: 0.240 * aspect, x1: 0.330 * aspect, top: 0.46, crownTop: 0.46, crownPad: 0, antX: 0, antTop: 0, neon: 2, win: 2, seed: 127 },
+        { x0: 0.343 * aspect, x1: 0.435 * aspect, top: 0.55, crownTop: 0.52, crownPad: 0.020 * aspect, antX: 0, antTop: 0, neon: 3, win: 4, seed: 139 },
+        { x0: 0.448 * aspect, x1: 0.548 * aspect, top: 0.49, crownTop: 0.45, crownPad: 0.025 * aspect, antX: 0.498 * aspect, antTop: 0.37, neon: 2, win: 4, seed: 151 },
+        { x0: 0.562 * aspect, x1: 0.650 * aspect, top: 0.57, crownTop: 0.57, crownPad: 0, antX: 0, antTop: 0, neon: 4, win: 2, seed: 163 },
+        { x0: 0.664 * aspect, x1: 0.762 * aspect, top: 0.37, crownTop: 0.32, crownPad: 0.024 * aspect, antX: 0.713 * aspect, antTop: 0.23, neon: 2, win: 4, seed: 179 },
+        { x0: 0.774 * aspect, x1: 0.880 * aspect, top: 0.27, crownTop: 0.21, crownPad: 0.026 * aspect, antX: 0.827 * aspect, antTop: 0.11, neon: 3, win: 4, seed: 191 },
+        { x0: 0.892 * aspect, x1: 0.988 * aspect, top: 0.41, crownTop: 0.37, crownPad: 0.020 * aspect, antX: 0, antTop: 0, neon: 3, win: 4, seed: 211 }
+      ]
+    },
+    sample(x, y, t, aspect, s, out, col, row) {
+      const groundY = 0.89
+
+      // Wet street reflections along bottom strip mirroring tower neon hues
+      if (y >= groundY) {
+        let refColor = 1
+        for (let i = 0; i < s.fgBuildings.length; i++) {
+          const b = s.fgBuildings[i]
+          if (x >= b.x0 && x <= b.x1) {
+            refColor = b.neon
+            break
+          }
+        }
+        const wave = Math.sin(x * 26 - t * 3.1 + y * 40) * 0.5 + 0.5
+        const shimmer = valueNoise2(x * 16 + t * 1.3, y * 14)
+        const puddle = shimmer * 0.65 + wave * 0.35
+        if (puddle > 0.34) {
+          out.solid = puddle > 0.68
+          out.v = 0.30 + (puddle - 0.34) * 1.15
+          out.c = puddle > 0.66 ? refColor : 1
+          out.g = puddle > 0.62 ? 7 : 14
+          return
+        }
+      }
+
+      if (y < groundY) {
+        // 1. Foreground skyscrapers with solid facades, crisp edges, cornices, signs, and antennas
+        const edgeW = Math.max(0.011, aspect * 0.008)
+        const roofH = 0.021
+        for (let i = 0; i < s.fgBuildings.length; i++) {
+          const b = s.fgBuildings[i]
+          // Vertical spire/antenna mast above stepped crown
+          if (b.antTop > 0 && Math.abs(x - b.antX) < edgeW * 0.58 && y >= b.antTop && y < b.crownTop) {
+            if (y < b.antTop + 0.024) {
+              const beacon = 0.45 + 0.55 * Math.sin(t * 3.1 + b.seed)
+              out.solid = beacon > 0.62
+              out.v = 0.35 + beacon * 0.65
+              out.c = 3
+              out.g = 18
+            } else {
+              out.v = 0.82
+              out.c = 1
+              out.g = 17
+            }
+            return
+          }
+
+          const inMain = x >= b.x0 && x <= b.x1 && y >= b.top
+          const inCrown = b.crownPad > 0 && x >= b.x0 + b.crownPad && x <= b.x1 - b.crownPad && y >= b.crownTop && y < b.top
+          if (!inMain && !inCrown) continue
+
+          const activeLeft = inCrown ? b.x0 + b.crownPad : b.x0
+          const activeRight = inCrown ? b.x1 - b.crownPad : b.x1
+          const activeTop = inCrown ? b.crownTop : b.top
+
+          // Crisp illuminated roof cornice
+          if (y - activeTop < roofH) {
+            out.solid = true
+            out.v = 0.92
+            out.c = inCrown ? b.neon : 1
+            out.g = 7
+            return
+          }
+
+          // Crisp vertical facade borders
+          if (x - activeLeft < edgeW || activeRight - x < edgeW) {
+            out.solid = true
+            out.v = 0.78
+            out.c = 1
+            out.g = 17
+            return
+          }
+
+          // Horizontal neon billboard band just below main roofline
+          if (y >= b.top + roofH && y < b.top + roofH + 0.026 && x > b.x0 + edgeW * 1.4 && x < b.x1 - edgeW * 1.4) {
+            const signWave = 0.76 + 0.24 * Math.sin(t * 2.2 + b.seed + x * 10)
+            out.solid = true
+            out.v = signWave
+            out.c = b.neon
+            out.g = 10
+            return
+          }
+
+          // Architectural window grid on concrete/steel facade
+          const localX = (x - b.x0) * 34
+          const localY = (y - b.top) * 28
+          const wx = fract(localX)
+          const wy = fract(localY)
+          const wCol = Math.floor(localX)
+          const wRow = Math.floor(localY)
+          const inPane = wx > 0.20 && wx < 0.78 && wy > 0.22 && wy < 0.74
+          if (inPane) {
+            const cellHash = hash2(wCol + b.seed * 7, wRow + b.seed * 13)
+            const flicker = Math.sin(t * 0.9 + cellHash * 31) > 0.94 ? 0.18 : 1.0
+            if (cellHash > 0.42) {
+              out.solid = true
+              out.v = (0.78 + 0.22 * cellHash) * flicker
+              out.c = cellHash > 0.87 ? b.neon : b.win
+              out.g = cellHash > 0.72 ? 10 : 9
+              return
+            }
+            // Dark recessed unlit glass pane
+            out.solid = true
+            out.v = 0.34
+            out.c = 0
+            out.g = 2
+            return
+          }
+
+          // Structural facade mullions and spandrels (still clearly solid silhouette)
           out.solid = true
-          out.v = 0.95
-          out.c = glowNeon ? 3 : 4
+          out.v = 0.56
+          out.c = 0
+          out.g = wy <= 0.22 ? 5 : 3
           return
         }
-        out.v = 0.22
-        out.c = 0
-        return
-      }
 
-      // Wet street reflections along bottom strip
-      if (y >= 0.90) {
-        const shimmer = valueNoise2(x * 16 + t * 1.4, y * 10)
-        if (shimmer > 0.48) {
-          out.v = (shimmer - 0.48) * 1.2
-          out.c = shimmer > 0.72 ? 3 : 1
-          out.g = 14
+        // 2. Distant background skyline visible between foreground towers
+        for (let i = 0; i < s.bgBuildings.length; i++) {
+          const bg = s.bgBuildings[i]
+          if (x < bg.x0 || x > bg.x1 || y < bg.top) continue
+          if (y - bg.top < 0.018 || x - bg.x0 < edgeW * 0.85 || bg.x1 - x < edgeW * 0.85) {
+            out.solid = true
+            out.v = 0.48
+            out.c = 1
+            out.g = y - bg.top < 0.018 ? 5 : 17
+            return
+          }
+          const bx = fract((x - bg.x0) * 38)
+          const by = fract((y - bg.top) * 32)
+          const bgHash = hash2(Math.floor((x - bg.x0) * 38) + bg.seed, Math.floor((y - bg.top) * 32) + bg.seed)
+          if (bx > 0.24 && bx < 0.74 && by > 0.26 && by < 0.72 && bgHash > 0.66) {
+            out.solid = true
+            out.v = 0.58
+            out.c = bgHash > 0.88 ? bg.neon : 1
+            out.g = 8
+            return
+          }
+          out.solid = true
+          out.v = 0.32
+          out.c = 0
+          out.g = 1
           return
         }
       }
 
-      // Angled streak rain falling faster along seeded columns
+      // 3. Diagonal monsoon rain streaks across open night sky
       const streamX = col + Math.floor(row * 0.25)
       const spd = 12 + hash2(streamX, 7) * 14
       const head = wrapPos(row * 0.07 - t * spd * 0.09 + hash2(streamX, 13) * 10, 1.0)
-      if (head < 0.16 && hash2(streamX, 91) > 0.58) {
-        out.v = (1 - head / 0.16) * 0.85
+      if (head < 0.18 && hash2(streamX, 91) > 0.55) {
+        out.v = (1 - head / 0.18) * 0.90
         out.c = 2
         out.g = 16
       }
@@ -2469,7 +2608,7 @@ function ThemeGalleryDialog({ prefs, engine }) {
       if (!tabOk) continue
 
       if (terms.length) {
-        const hay = `${t.name} ${t.id} ${t.category} ${CATEGORY_MAP[t.category] || ''} ${t.light ? 'light terang' : 'dark gelap'} ${isFav ? 'favorite star' : ''} ${t.tags}`.toLowerCase()
+        const hay = `${t.name} ${t.id} ${t.category} ${CATEGORY_MAP[t.category] || ''} ${t.light ? 'light' : 'dark'} ${isFav ? 'favorite star' : ''} ${t.tags}`.toLowerCase()
         if (!terms.every((w) => hay.includes(w))) continue
       }
 
@@ -2509,11 +2648,11 @@ function ThemeGalleryDialog({ prefs, engine }) {
                 className: 'hermes-ag-gallery-heading',
                 children: [
                   jsx(DialogTitle, { icon: icons.Palette, children: 'Abyssal ASCII Gallery' }),
-                  jsx(Badge, { variant: 'muted', size: 'xs', children: `${THEMES.length} adegan` }),
+                  jsx(Badge, { variant: 'muted', size: 'xs', children: `${THEMES.length} scenes` }),
                   jsx(Badge, {
                     variant: enabled ? 'default' : 'outline',
                     size: 'xs',
-                    children: enabled ? `${curTheme.name} · ${curTheme.light ? 'Terang' : 'Gelap'}` : 'Nonaktif'
+                    children: enabled ? `${curTheme.name} · ${curTheme.light ? 'Light' : 'Dark'}` : 'Off'
                   })
                 ]
               }),
@@ -2526,7 +2665,7 @@ function ThemeGalleryDialog({ prefs, engine }) {
                     onClick: () => prefs.randomizeTheme(),
                     children: jsxs('span', {
                       className: 'inline-flex items-center gap-1',
-                      children: [jsx(icons.RefreshCw, { className: 'size-3' }), 'Acak']
+                      children: [jsx(icons.RefreshCw, { className: 'size-3' }), 'Shuffle']
                     })
                   }),
                   jsx(Button, {
@@ -2535,7 +2674,7 @@ function ThemeGalleryDialog({ prefs, engine }) {
                     onClick: () => prefs.setEnabled(!enabled),
                     children: jsxs('span', {
                       className: 'inline-flex items-center gap-1',
-                      children: [jsx(icons.Power, { className: 'size-3' }), enabled ? 'Matikan' : 'Aktifkan']
+                      children: [jsx(icons.Power, { className: 'size-3' }), enabled ? 'Turn Off' : 'Turn On']
                     })
                   })
                 ]
@@ -2551,7 +2690,7 @@ function ThemeGalleryDialog({ prefs, engine }) {
               children: jsx(SearchField, {
                 value: query,
                 onChange: setQuery,
-                placeholder: `Cari ${THEMES.length} adegan (mis. whale, koi, rain, sakura, retro)…`,
+                placeholder: `Search ${THEMES.length} scenes (e.g. whale, koi, rain, sakura, retro)…`,
                 variant: 'box',
                 escapeClears: true
               })
@@ -2570,8 +2709,8 @@ function ThemeGalleryDialog({ prefs, engine }) {
             ? jsx('div', {
                 className: 'hermes-ag-empty',
                 children: filterTab === 'favorites' && !query.trim()
-                  ? 'Belum ada favorit — klik ikon bintang ★ pada kartu wallpaper manapun.'
-                  : 'Tidak ada wallpaper yang cocok dengan pencarianmu.'
+                  ? 'No favorites yet — click the ★ star icon on any wallpaper card.'
+                  : 'No wallpapers match your search.'
               })
             : grouped.map(([cid, label, list]) => {
                 const isSearching = Boolean(query.trim()) || filterTab === 'favorites'
@@ -2618,7 +2757,7 @@ function ThemeGalleryDialog({ prefs, engine }) {
                                   tabIndex: 0,
                                   className: 'hermes-ag-fav-btn',
                                   'data-fav': String(isFav),
-                                  'aria-label': isFav ? `Hapus ${t.name} dari favorit` : `Tandai ${t.name} favorit`,
+                                  'aria-label': isFav ? `Remove ${t.name} from favorites` : `Favorite ${t.name}`,
                                   onClick: (e) => {
                                     e.stopPropagation()
                                     e.preventDefault()
@@ -2639,7 +2778,7 @@ function ThemeGalleryDialog({ prefs, engine }) {
                               className: 'hermes-ag-card-meta',
                               children: [
                                 jsx('span', { className: 'hermes-ag-card-name', children: t.name }),
-                                jsx('span', { className: 'hermes-ag-card-kind', children: t.light ? 'Terang' : 'Gelap' })
+                                jsx('span', { className: 'hermes-ag-card-kind', children: t.light ? 'Light' : 'Dark' })
                               ]
                             })
                           ]
@@ -2656,7 +2795,7 @@ function ThemeGalleryDialog({ prefs, engine }) {
             jsxs('div', {
               className: 'hermes-ag-footer-group',
               children: [
-                jsx('span', { children: 'Karakter:' }),
+                jsx('span', { children: 'Glyphs:' }),
                 jsx(SegmentedControl, { options: GLYPHS, value: glyphs, onChange: prefs.setGlyphs, sizing: 'content' }),
                 jsx('span', { children: 'Grid:' }),
                 jsx(SegmentedControl, { options: SCALES, value: scale, onChange: prefs.setScale, sizing: 'content' })
@@ -2673,7 +2812,7 @@ function ThemeGalleryDialog({ prefs, engine }) {
                       checked: glassTheme,
                       onChange: (e) => prefs.setGlassTheme(e.target.checked)
                     }),
-                    'Warna kaca ke UI'
+                    'Adaptive Glass UI'
                   ]
                 }),
                 jsxs('label', {
@@ -2684,7 +2823,7 @@ function ThemeGalleryDialog({ prefs, engine }) {
                       checked: calmMask,
                       onChange: (e) => prefs.setCalmMask(e.target.checked)
                     }),
-                    'Sketsa di balik chat'
+                    'Calm behind chat'
                   ]
                 }),
                 jsxs('label', {
@@ -2695,14 +2834,14 @@ function ThemeGalleryDialog({ prefs, engine }) {
                       checked: clickRipple,
                       onChange: (e) => prefs.setClickRipple(e.target.checked)
                     }),
-                    'Riak klik'
+                    'Click ripples'
                   ]
                 }),
                 jsx(Button, {
                   variant: 'ghost',
                   size: 'xs',
                   onClick: () => prefs.setPaused(!paused),
-                  children: paused ? 'Lanjutkan' : 'Jeda'
+                  children: paused ? 'Resume' : 'Pause'
                 })
               ]
             })
@@ -2733,10 +2872,10 @@ function ControlsBody({ prefs, engine }) {
         children: [
           jsxs('div', {
             children: [
-              jsx('div', { className: 'hermes-ag-title', children: enabled ? cur.name : 'Wallpaper Nonaktif' }),
+              jsx('div', { className: 'hermes-ag-title', children: enabled ? cur.name : 'Wallpaper Off' }),
               jsx('div', {
                 className: 'hermes-ag-sub',
-                children: !enabled ? 'Klik Aktifkan atau pilih adegan' : paused ? 'Dijeda' : busy && react ? 'Aktif · Merespons agent' : 'Aktif · 20 fps'
+                children: !enabled ? 'Click Turn On or pick a scene' : paused ? 'Paused' : busy && react ? 'Active · Agent reactive' : 'Active · 20 fps'
               })
             ]
           }),
@@ -2744,31 +2883,31 @@ function ControlsBody({ prefs, engine }) {
             className: 'hermes-ag-actions',
             children: [
               jsx(Tip, {
-                label: 'Acak adegan',
+                label: 'Randomize scene',
                 children: jsx(Button, {
                   variant: 'ghost',
                   size: 'icon-xs',
-                  'aria-label': 'Acak adegan',
+                  'aria-label': 'Randomize scene',
                   onClick: () => prefs.randomizeTheme(),
                   children: jsx(icons.RefreshCw, {})
                 })
               }),
               jsx(Tip, {
-                label: 'Tes riak sonar (ripple)',
+                label: 'Test sonar ripple',
                 children: jsx(Button, {
                   variant: 'ghost',
                   size: 'icon-xs',
-                  'aria-label': 'Tes riak sonar',
+                  'aria-label': 'Test sonar ripple',
                   onClick: () => engine.triggerRipple(1.25),
                   children: jsx(icons.Zap, {})
                 })
               }),
               jsx(Tip, {
-                label: paused ? 'Jalankan animasi' : 'Jeda animasi',
+                label: paused ? 'Resume animation' : 'Pause animation',
                 children: jsx(Button, {
                   variant: 'ghost',
                   size: 'icon-xs',
-                  'aria-label': paused ? 'Jalankan animasi' : 'Jeda animasi',
+                  'aria-label': paused ? 'Resume animation' : 'Pause animation',
                   onClick: () => prefs.setPaused(!paused),
                   children: jsx(paused ? icons.Play : icons.Pause, {})
                 })
@@ -2787,15 +2926,15 @@ function ControlsBody({ prefs, engine }) {
             onClick: () => prefs.pickerOpen.set(true),
             children: jsxs('span', {
               className: 'inline-flex items-center gap-1.5',
-              children: [jsx(icons.Palette, { className: 'size-3.5' }), `Galeri ${THEMES.length} Adegan…`]
+              children: [jsx(icons.Palette, { className: 'size-3.5' }), `Browse ${THEMES.length} Scenes…`]
             })
           }),
           jsx(Tip, {
-            label: enabled ? 'Matikan wallpaper' : 'Aktifkan wallpaper',
+            label: enabled ? 'Turn off wallpaper' : 'Turn on wallpaper',
             children: jsx(Button, {
               variant: 'ghost',
               size: 'icon-xs',
-              'aria-label': enabled ? 'Matikan wallpaper' : 'Aktifkan wallpaper',
+              'aria-label': enabled ? 'Turn off wallpaper' : 'Turn on wallpaper',
               onClick: () => prefs.setEnabled(!enabled),
               children: jsx(icons.Power, {})
             })
@@ -2805,7 +2944,7 @@ function ControlsBody({ prefs, engine }) {
       jsxs('div', {
         className: 'hermes-ag-group',
         children: [
-          jsx('span', { className: 'hermes-ag-label', children: 'Gaya karakter' }),
+          jsx('span', { className: 'hermes-ag-label', children: 'Glyph style' }),
           jsx(SegmentedControl, {
             options: GLYPHS,
             value: glyphs,
@@ -2817,7 +2956,7 @@ function ControlsBody({ prefs, engine }) {
       jsxs('div', {
         className: 'hermes-ag-group',
         children: [
-          jsx('span', { className: 'hermes-ag-label', children: 'Intensitas cahaya' }),
+          jsx('span', { className: 'hermes-ag-label', children: 'Light intensity' }),
           jsx(SegmentedControl, {
             options: INTENSITIES,
             value: intensity,
@@ -2826,26 +2965,26 @@ function ControlsBody({ prefs, engine }) {
         ]
       }),
       jsx(ToggleRow, {
-        label: 'Warna kaca ke UI',
-        description: 'Sesuaikan palet panel, gelembung & composer ke tema aktif',
+        label: 'Adaptive Glass UI',
+        description: 'Match panels, chat bubbles & composer palette to the active theme',
         checked: glassTheme,
         onChange: prefs.setGlassTheme
       }),
       jsx(ToggleRow, {
-        label: 'Sketsa di balik chat',
-        description: 'Redam isi ASCII di kolom chat agar teks makin kontras',
+        label: 'Calm behind chat',
+        description: 'Soften ASCII density behind the chat column to keep text readable',
         checked: calmMask,
         onChange: prefs.setCalmMask
       }),
       jsx(ToggleRow, {
-        label: 'Reaktif ke agent',
-        description: 'Gerak lebih cepat saat berpikir & riak saat selesai',
+        label: 'Agent reactive',
+        description: 'Speed up motion while thinking & trigger sonar ripple when done',
         checked: react,
         onChange: prefs.setReact
       }),
       jsx(ToggleRow, {
-        label: 'Riak sonar saat klik',
-        description: 'Memancarkan gelombang sonar ASCII di posisi klik',
+        label: 'Click sonar ripples',
+        description: 'Emit an ASCII sonar wave from wherever you click',
         checked: clickRipple,
         onChange: prefs.setClickRipple
       })
@@ -2923,10 +3062,10 @@ function AppearanceSection({ prefs, engine }) {
           jsxs('div', {
             className: 'min-w-0 flex-1',
             children: [
-              jsx('div', { className: 'hermes-ag-title', children: `${cur.name} (${cur.light ? 'Terang' : 'Gelap'})` }),
+              jsx('div', { className: 'hermes-ag-title', children: `${cur.name} (${cur.light ? 'Light' : 'Dark'})` }),
               jsx('div', {
                 className: 'hermes-ag-sub',
-                children: `${CATEGORY_MAP[cur.category] || ''} · ${THEMES.length} adegan original (Ctrl+Alt+W)`
+                children: `${CATEGORY_MAP[cur.category] || ''} · ${THEMES.length} original scenes (Ctrl+Alt+W)`
               })
             ]
           }),
@@ -2937,72 +3076,72 @@ function AppearanceSection({ prefs, engine }) {
                 variant: 'outline',
                 size: 'xs',
                 onClick: () => prefs.randomizeTheme(),
-                children: 'Acak'
+                children: 'Shuffle'
               }),
               jsx(Button, {
                 variant: 'default',
                 size: 'xs',
                 onClick: () => prefs.pickerOpen.set(true),
-                children: `Galeri (${THEMES.length})`
+                children: `Gallery (${THEMES.length})`
               })
             ]
           })
         ]
       }),
       jsx(ToggleRow, {
-        label: 'Wallpaper ASCII aktif',
-        description: 'Tampilkan adegan ASCII animasi di latar aplikasi.',
+        label: 'Enable ASCII wallpaper',
+        description: 'Display animated procedural ASCII scenes in the app background.',
         checked: enabled,
         onChange: prefs.setEnabled
       }),
       jsx(ListRow, {
-        title: 'Gaya karakter ASCII',
+        title: 'ASCII glyph style',
         action: jsx(SegmentedControl, { options: GLYPHS, value: glyphs, onChange: prefs.setGlyphs, sizing: 'content' })
       }),
       jsx(ListRow, {
-        title: 'Ukuran sel grid',
+        title: 'Grid cell size',
         action: jsx(SegmentedControl, { options: SCALES, value: scale, onChange: prefs.setScale, sizing: 'content' })
       }),
       jsx(ListRow, {
-        title: 'Intensitas cahaya latar',
+        title: 'Backlight intensity',
         action: jsx(SegmentedControl, { options: INTENSITIES, value: intensity, onChange: prefs.setIntensity })
       }),
       jsx(ToggleRow, {
-        label: 'Tema kaca aktif ke UI',
-        description: 'Terapkan warna kartu kaca, sidebar, & composer mengikuti adegan aktif tanpa hermes skin.',
+        label: 'Adaptive Glass UI theme',
+        description: 'Style glass cards, sidebar & composer after the active scene without external skin files.',
         checked: glassTheme,
         onChange: prefs.setGlassTheme
       }),
       jsx(ToggleRow, {
-        label: 'Sketsa lembut di balik chat',
-        description: 'Redam kontras ASCII di belakang kolom chat agar fokus baca terjaga.',
+        label: 'Calm scrim behind chat',
+        description: 'Soften ASCII density behind the chat column to keep reading comfortable.',
         checked: calmMask,
         onChange: prefs.setCalmMask
       }),
       jsx(ToggleRow, {
-        label: 'Animasi berjalan',
+        label: 'Run animation',
         checked: !paused,
         onChange: (on) => prefs.setPaused(!on)
       }),
       jsx(ToggleRow, {
-        label: 'Reaktif ke agent & riak sonar',
+        label: 'Agent-reactive sonar ripples',
         checked: react,
         onChange: prefs.setReact
       }),
       jsx(ToggleRow, {
-        label: 'Riak sonar saat klik',
-        description: 'Memancarkan gelombang sonar ASCII di posisi yang diklik.',
+        label: 'Click sonar ripples',
+        description: 'Emit an ASCII sonar wave from wherever you click.',
         checked: clickRipple,
         onChange: prefs.setClickRipple
       }),
       jsx(ListRow, {
-        title: 'Tes riak sonar (Ripple)',
-        description: 'Memancarkan gelombang cahaya ASCII dari belakang composer.',
+        title: 'Test sonar ripple',
+        description: 'Emit a bright ASCII light wave from behind the composer.',
         action: jsx(Button, {
           variant: 'outline',
           size: 'xs',
           onClick: () => engine.triggerRipple(1.25),
-          children: 'Tes Ripple'
+          children: 'Test Ripple'
         })
       })
     ]
