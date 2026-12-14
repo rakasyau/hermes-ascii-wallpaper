@@ -143,7 +143,7 @@ const THEMES = [
     name: 'Koi Sanctuary',
     category: 'ocean',
     light: false,
-    tags: 'koi fish pond kolam zen jade green lotus',
+    tags: 'koi fish pond zen jade green lotus',
     sky: '#0a1c17',
     horizon: '#12332a',
     abyss: '#081512',
@@ -219,7 +219,7 @@ const THEMES = [
     name: 'Borealis Veil',
     category: 'space',
     light: false,
-    tags: 'aurora kutub utara salju gunung bintang arctic',
+    tags: 'aurora northern lights snow mountain stars arctic',
     sky: '#051118',
     horizon: '#0b2230',
     abyss: '#040a10',
@@ -257,7 +257,7 @@ const THEMES = [
     name: 'Synthwave Horizon',
     category: 'sky',
     light: false,
-    tags: 'retro 80s matahari grid ungu pink synthwave sunset',
+    tags: 'retro 80s sun grid purple pink synthwave sunset',
     sky: '#110524',
     horizon: '#2a0d47',
     abyss: '#120426',
@@ -276,7 +276,7 @@ const THEMES = [
     name: 'Deep Nebula',
     category: 'space',
     light: false,
-    tags: 'galaxy galaksi bintang nebula ruang angkasa violet',
+    tags: 'galaxy stars nebula cosmos space violet',
     sky: '#070516',
     horizon: '#120e36',
     abyss: '#050311',
@@ -327,6 +327,158 @@ const THEMES = [
     border: '#c2d3e0',
     accent: '#2f7da3',
     palette: ['#78acc9', '#497fa3', '#2d5b7a', '#b9daee', '#ffffff']
+  },
+  {
+    id: 'coral-atoll',
+    name: 'Coral Reef',
+    category: 'ocean',
+    light: false,
+    tags: 'coral reef fish turquoise tropical ocean sea',
+    sky: '#031317',
+    horizon: '#07272e',
+    abyss: '#020c10',
+    beam: '#14d8c4',
+    chrome: '#05191f',
+    panel: '#082128',
+    card: '#0c2e38',
+    fg: '#eafcf8',
+    muted: '#8ec8c6',
+    border: '#1a5562',
+    accent: '#ff7597',
+    palette: ['#136f7d', '#24b8b8', '#78f5e0', '#ff6e91', '#ffd166']
+  },
+  {
+    id: 'maelstrom-vortex',
+    name: 'Obsidian Maelstrom',
+    category: 'ocean',
+    light: false,
+    tags: 'whirlpool vortex spiral maelstrom ocean water storm',
+    sky: '#040a17',
+    horizon: '#0a1d36',
+    abyss: '#02060f',
+    beam: '#38bdf8',
+    chrome: '#060e1f',
+    panel: '#09152b',
+    card: '#0e203d',
+    fg: '#eef6ff',
+    muted: '#92b0d4',
+    border: '#213c63',
+    accent: '#5ce1e6',
+    palette: ['#1b4875', '#2c7cb8', '#52cbf5', '#a3f7ff', '#ffffff']
+  },
+  {
+    id: 'volcanic-ember',
+    name: 'Ember Caldera',
+    category: 'sky',
+    light: false,
+    tags: 'volcano lava magma fire embers night mountain ridge',
+    sky: '#120607',
+    horizon: '#290e0c',
+    abyss: '#0c0405',
+    beam: '#ff6a2b',
+    chrome: '#170809',
+    panel: '#1f0b0d',
+    card: '#2b1113',
+    fg: '#fff1e8',
+    muted: '#c99c92',
+    border: '#592622',
+    accent: '#ff8c42',
+    palette: ['#5e1c1a', '#b33322', '#f26422', '#ffa630', '#ffe885']
+  },
+  {
+    id: 'autumn-torii',
+    name: 'Crimson Torii',
+    category: 'sky',
+    light: false,
+    tags: 'torii shrine japan autumn maple leaves lake twilight',
+    sky: '#100918',
+    horizon: '#261329',
+    abyss: '#09050f',
+    beam: '#ff5c4d',
+    chrome: '#140b1f',
+    panel: '#1b1029',
+    card: '#261738',
+    fg: '#faf0f0',
+    muted: '#bfa6ba',
+    border: '#4d2d4a',
+    accent: '#ff7659',
+    palette: ['#3d2b52', '#8f2430', '#e34234', '#f78c45', '#ffd478']
+  },
+  {
+    id: 'solar-eclipse',
+    name: 'Solar Corona',
+    category: 'space',
+    light: false,
+    tags: 'sun solar eclipse corona space flare astronomy gold',
+    sky: '#05050a',
+    horizon: '#14101f',
+    abyss: '#030307',
+    beam: '#ffb84d',
+    chrome: '#080810',
+    panel: '#0e0d1a',
+    card: '#161529',
+    fg: '#fcf6ec',
+    muted: '#b8afc4',
+    border: '#332d4a',
+    accent: '#ffbe55',
+    palette: ['#4d3866', '#9e502d', '#eb8c26', '#ffd266', '#fff9d6']
+  },
+  {
+    id: 'cyber-circuit',
+    name: 'Silicon Pulse',
+    category: 'space',
+    light: false,
+    tags: 'circuit pcb microchip hardware tech cyber pulse grid',
+    sky: '#040b12',
+    horizon: '#0a1d2e',
+    abyss: '#02070d',
+    beam: '#22e5b8',
+    chrome: '#06111c',
+    panel: '#091926',
+    card: '#0e2536',
+    fg: '#e6faf7',
+    muted: '#8bb5bd',
+    border: '#1b4259',
+    accent: '#2ef2c2',
+    palette: ['#134059', '#1d758a', '#24d9b5', '#7effe6', '#ffd666']
+  },
+  {
+    id: 'bamboo-zen',
+    name: 'Matcha Bamboo',
+    category: 'light',
+    light: true,
+    tags: 'bamboo zen matcha green garden minimal light calm washi',
+    sky: '#f2f5ea',
+    horizon: '#fbfcf6',
+    abyss: '#e6ecd9',
+    beam: '#6ab06e',
+    chrome: '#ecf1e2',
+    panel: '#fafcf5',
+    card: '#ffffff',
+    fg: '#1f2e22',
+    muted: '#566b59',
+    border: '#c4d1bd',
+    accent: '#2f7d44',
+    palette: ['#88ab7e', '#4d8254', '#2a5e35', '#1b4024', '#c97a3a']
+  },
+  {
+    id: 'sunlit-dunes',
+    name: 'Ivory Dunes',
+    category: 'light',
+    light: true,
+    tags: 'desert dunes sand warm ivory minimal light terracotta sun',
+    sky: '#faf2e6',
+    horizon: '#fffaf2',
+    abyss: '#f0e2ce',
+    beam: '#e89c5e',
+    chrome: '#f5ebdc',
+    panel: '#fffaf2',
+    card: '#ffffff',
+    fg: '#38281c',
+    muted: '#755c49',
+    border: '#decab2',
+    accent: '#b8532a',
+    palette: ['#cfa378', '#a86e44', '#7d4425', '#d97a38', '#4f2a1a']
   }
 ]
 
@@ -1121,6 +1273,455 @@ const SCENE_RENDERERS = {
       if (y > 0.68 && mist > 0.45) {
         out.v = (y - 0.68) * 1.6 * mist
         out.c = 1
+      }
+    }
+  },
+
+  'coral-atoll': {
+    prep(s, t, aspect) {
+      s.fish = Array.from({ length: 10 }, (_, k) => {
+        const dir = k % 2 === 0 ? 1 : -1
+        const spd = (0.08 + hash2(k, 3) * 0.06) * dir
+        return {
+          x: wrapPos(hash2(k, 1) * aspect + t * spd, aspect + 0.16) - 0.08,
+          y: 0.22 + hash2(k, 7) * 0.48 + 0.025 * Math.sin(t * 2.1 + k * 1.4),
+          dir,
+          color: k % 3 === 0 ? 3 : 4
+        }
+      })
+      s.corals = [
+        { cx: 0.09 * aspect, h: 0.34, spread: 0.055 * aspect, c: 3 },
+        { cx: 0.19 * aspect, h: 0.24, spread: 0.042 * aspect, c: 4 },
+        { cx: 0.30 * aspect, h: 0.16, spread: 0.032 * aspect, c: 3 },
+        { cx: 0.72 * aspect, h: 0.18, spread: 0.035 * aspect, c: 4 },
+        { cx: 0.82 * aspect, h: 0.27, spread: 0.048 * aspect, c: 3 },
+        { cx: 0.92 * aspect, h: 0.36, spread: 0.055 * aspect, c: 4 }
+      ]
+    },
+    sample(x, y, t, aspect, s, out, col, row) {
+      // Sunlit tropical reef rays from water surface
+      if (y < 0.48) {
+        const ray = Math.sin(x * 7.5 - y * 4.2 + t * 0.5) * 0.5 + 0.5
+        if (ray > 0.72) {
+          out.v = (1 - y / 0.48) * (ray - 0.72) * 1.45
+          out.c = 1
+        }
+      }
+
+      // Darting tropical fish schools
+      for (let i = 0; i < s.fish.length; i++) {
+        const f = s.fish[i]
+        const dx = x - f.x
+        const dy = y - f.y
+        if (Math.abs(dx) < 0.024 && Math.abs(dy) < 0.014) {
+          out.v = 0.94
+          out.c = f.color
+          out.g = dx * f.dir < -0.008 ? (f.dir > 0 ? 15 : 16) : 7
+          return
+        }
+      }
+
+      // Swaying branching coral towers rising from sandy reef bed
+      const bedY = 0.87 + 0.022 * Math.sin(x * 3.8 + 0.7)
+      for (let i = 0; i < s.corals.length; i++) {
+        const cr = s.corals[i]
+        if (y >= bedY || y < bedY - cr.h) continue
+        const up = (bedY - y) / cr.h
+        const sway = 0.010 * up * Math.sin(t * 1.3 + i * 1.9 + y * 5)
+        const fork = Math.sin(up * 11 + i) * cr.spread * up
+        const distStem = Math.abs(x - (cr.cx + sway))
+        const distBranch = Math.abs(x - (cr.cx + sway + fork))
+        if (distStem < 0.015 || (up > 0.25 && distBranch < 0.014)) {
+          out.solid = true
+          out.v = 0.84 + 0.14 * up
+          out.c = up > 0.82 ? 4 : cr.c
+          out.g = up > 0.88 ? 19 : 10
+          return
+        }
+      }
+
+      // Sandy seabed with turquoise ripple contours
+      if (y >= bedY) {
+        const ripple = Math.sin(x * 16 + t * 0.8 + y * 24) * 0.5 + 0.5
+        out.solid = true
+        out.v = 0.45 + ripple * 0.35
+        out.c = ripple > 0.65 ? 1 : 0
+        out.g = ripple > 0.6 ? 14 : 4
+        return
+      }
+
+      // Rising buoyant reef bubbles
+      const bCol = Math.floor(x * 22)
+      if (hash2(bCol, 71) > 0.62) {
+        const by = wrapPos(0.9 - y - t * (0.14 + hash2(bCol, 83) * 0.10) + hash2(bCol, 19), 0.88)
+        if (by < 0.032) {
+          out.v = (1 - by / 0.032) * 0.82
+          out.c = 2
+          out.g = 13
+        }
+      }
+    }
+  },
+
+  'maelstrom-vortex': {
+    sample(x, y, t, aspect, _s, out, col, row) {
+      const cx = aspect * 0.5
+      const cy = 0.50
+      const dx = x - cx
+      const dy = (y - cy) * 1.18
+      const r = Math.hypot(dx, dy)
+      const ang = Math.atan2(dy, dx)
+
+      // Calm pitch-dark abyssal eye in the very center
+      if (r < 0.075) return
+
+      const swirl = Math.cos(ang * 4 - Math.log(r + 0.09) * 5.4 - t * 2.3)
+      const foam = fbm3(r * 5.5 - t * 0.9, ang * 2.2 + t * 0.6)
+      const rim = Math.exp(-Math.pow((r - 0.13) / 0.048, 2)) * 0.52
+      const val = clamp01(rim + (0.42 + 0.58 * swirl) * Math.exp(-r * 0.85) * 0.72 + (foam - 0.35) * 0.42)
+
+      if (val > 0.24) {
+        out.v = val
+        out.c = val > 0.80 ? 4 : val > 0.62 ? 3 : val > 0.42 ? 2 : 1
+        const sparkle = hash2(col * 17 + Math.floor(t * 2), row * 29)
+        if (val > 0.76 && sparkle > 0.82) {
+          out.g = 18
+        } else if (val > 0.50) {
+          out.g = 14
+        }
+      }
+    }
+  },
+
+  'volcanic-ember': {
+    prep(s, t, aspect) {
+      s.embers = Array.from({ length: 34 }, (_, k) => {
+        const life = wrapPos(t * (0.20 + hash2(k, 5) * 0.18) + hash2(k, 11), 1.0)
+        const baseX = aspect * (0.24 + hash2(k, 2) * 0.52)
+        const drift = Math.sin(t * 2.6 + k * 2.1 + life * 7) * 0.045 * aspect
+        return {
+          x: baseX + drift,
+          y: 0.86 - life * 0.84,
+          life,
+          hot: k % 3 === 0
+        }
+      })
+    },
+    sample(x, y, t, aspect, s, out) {
+      const u = x / aspect
+      // Rising turbulent volcanic embers
+      for (let i = 0; i < s.embers.length; i++) {
+        const e = s.embers[i]
+        if (Math.hypot(x - e.x, y - e.y) < 0.015) {
+          out.v = (1 - e.life * 0.45) * 0.98
+          out.c = e.hot ? 4 : 3
+          out.g = e.hot ? 18 : 20
+          return
+        }
+      }
+
+      // Twin caldera ridges framing molten crater center
+      const centerDip = Math.exp(-Math.pow((u - 0.5) / 0.22, 2))
+      const ridgeNoise = 0.04 * Math.sin(u * 19 + 0.8) + 0.025 * Math.cos(u * 41)
+      const ridgeY = 0.44 + centerDip * 0.35 + ridgeNoise
+
+      if (y >= ridgeY) {
+        // Glowing magma pool inside the caldera dip
+        if (y > 0.77 && Math.abs(u - 0.5) < 0.16) {
+          const boil = valueNoise2(x * 14 + t * 1.4, y * 14 - t * 0.9)
+          out.solid = true
+          out.v = 0.74 + boil * 0.26
+          out.c = boil > 0.62 ? 4 : boil > 0.35 ? 3 : 2
+          out.g = boil > 0.68 ? 10 : 6
+          return
+        }
+        // Basalt slopes with glowing fissures near ridge top
+        const crack = valueNoise2(x * 18, y * 12)
+        const isVein = y - ridgeY < 0.025 || (crack > 0.76 && y > 0.55)
+        out.solid = true
+        out.v = isVein ? 0.86 : 0.48
+        out.c = isVein ? (crack > 0.84 ? 3 : 2) : 0
+        out.g = isVein ? 9 : 3
+        return
+      }
+
+      // Rising volcanic heat haze & ash plumes above crater
+      const plume = fbm3(x * 2.8 + Math.sin(t * 0.5) * 0.2, y * 2.6 + t * 0.38)
+      const inCol = Math.exp(-Math.pow((u - 0.5) / 0.26, 2))
+      if (plume * inCol > 0.32) {
+        out.v = clamp01((plume * inCol - 0.32) * 1.65)
+        out.c = y > 0.55 ? 2 : 1
+      }
+    }
+  },
+
+  'autumn-torii': {
+    prep(s, t, aspect) {
+      s.leaves = Array.from({ length: 24 }, (_, k) => ({
+        x: wrapPos(hash2(k, 1) * aspect + t * (0.045 + hash2(k, 3) * 0.03) + 0.03 * Math.sin(t * 1.7 + k), aspect + 0.14) - 0.07,
+        y: wrapPos(hash2(k, 9) + t * (0.065 + hash2(k, 5) * 0.035), 0.72),
+        c: k % 3 === 0 ? 4 : 3
+      }))
+    },
+    sample(x, y, t, aspect, s, out, col, row) {
+      const u = x / aspect
+      const lakeY = 0.69
+
+      // Drifting autumn maple leaves
+      if (y < lakeY) {
+        for (let i = 0; i < s.leaves.length; i++) {
+          const lv = s.leaves[i]
+          if (Math.hypot(x - lv.x, y - lv.y) < 0.015) {
+            out.v = 0.94
+            out.c = lv.c
+            out.g = i % 2 === 0 ? 19 : 9
+            return
+          }
+        }
+      }
+
+      // Japanese Torii gate on left shore (u in 0.11..0.29) + mirrored reflection in lake
+      const toriiCx = 0.20
+      const distTorii = Math.abs(u - toriiCx)
+      const pillarOffset = 0.056
+      const isReflection = y >= lakeY
+      const wy = isReflection ? lakeY - (y - lakeY) * 0.92 : y
+      const refWave = isReflection ? 0.004 * Math.sin(y * 95 - t * 3.1) : 0
+      const wu = u + refWave
+      const wDist = Math.abs(wu - toriiCx)
+
+      if (wy >= 0.31 && wy < lakeY) {
+        const kasagiCurve = 0.345 - Math.pow(wDist / 0.095, 2) * 0.025
+        const inKasagi = wDist < 0.092 && Math.abs(wy - kasagiCurve) < 0.019
+        const inNuki = wDist < 0.074 && Math.abs(wy - 0.425) < 0.014
+        const inPost = wy >= 0.35 && (Math.abs(Math.abs(wu - toriiCx) - pillarOffset) < 0.011 || (wy >= kasagiCurve && wy < 0.425 && wDist < 0.009))
+        if (inKasagi || inNuki || inPost) {
+          if (!isReflection || Math.sin(y * 70 - t * 2.5) > -0.25) {
+            out.solid = !isReflection
+            out.v = isReflection ? 0.56 : 0.92
+            out.c = inKasagi && wy < kasagiCurve ? 3 : 2
+            out.g = inKasagi || inNuki ? 7 : 17
+            return
+          }
+        }
+      }
+
+      // Right-hand twilight mountain + glowing stone lantern (u ~ 0.82)
+      const hillY = 0.69 - 0.20 * Math.exp(-Math.pow((u - 0.88) / 0.16, 2))
+      if (y < lakeY && y > hillY) {
+        out.solid = true
+        out.v = 0.45
+        out.c = 0
+        out.g = 2
+        return
+      }
+      if (Math.hypot(x - 0.81 * aspect, y - 0.61) < 0.024) {
+        out.solid = true
+        out.v = 0.86 + 0.14 * Math.sin(t * 3.4)
+        out.c = 4
+        out.g = 10
+        return
+      }
+
+      // Tranquil lake shimmer
+      if (isReflection) {
+        const rip = Math.sin(y * 85 - t * 2.4 + x * 6) * 0.5 + 0.5
+        if (rip > 0.62) {
+          out.v = (rip - 0.62) * 1.15
+          out.c = distTorii < 0.10 ? 2 : 0
+          out.g = 14
+        }
+        return
+      }
+
+      // Soft twilight stars in upper sky
+      const star = hash2(col * 19 + 5, row * 29 + 11)
+      if (y < 0.36 && star > 0.976) {
+        out.v = 0.45 + 0.45 * Math.sin(t * 1.8 + star * 40)
+        out.c = 4
+        out.g = 20
+      }
+    }
+  },
+
+  'solar-eclipse': {
+    sample(x, y, t, aspect, _s, out, col, row) {
+      const cx = aspect * 0.5
+      const cy = 0.45
+      const dx = x - cx
+      const dy = (y - cy) * 1.05
+      const r = Math.hypot(dx, dy)
+      const ang = Math.atan2(dy, dx)
+
+      // Pitch-black lunar shadow core
+      if (r < 0.155) return
+
+      // Blazing solar rim / diamond-ring prominence
+      if (r < 0.185) {
+        const bead = 0.84 + 0.16 * Math.sin(ang * 5 - t * 1.6)
+        out.solid = r < 0.172
+        out.v = bead
+        out.c = r < 0.172 ? 4 : 3
+        out.g = r < 0.172 ? 12 : 18
+        return
+      }
+
+      // Undulating coronal plasma rays
+      const streamer = 0.5 + 0.5 * Math.sin(ang * 7 + t * 0.6 + fbm3(Math.cos(ang) * 2.5, Math.sin(ang) * 2.5) * 3.2)
+      const corona = Math.exp(-(r - 0.16) * 4.4) * (0.45 + 0.65 * streamer)
+      if (corona > 0.14) {
+        out.v = clamp01(corona * 1.15)
+        out.c = corona > 0.72 ? 4 : corona > 0.44 ? 3 : corona > 0.25 ? 2 : 1
+        return
+      }
+
+      // Crisp deep-space starfield around eclipse
+      const star = hash2(col * 29 + 3, row * 17 + 7)
+      if (star > 0.968) {
+        out.v = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.1 + star * 55))
+        out.c = star > 0.99 ? 4 : 0
+        out.g = star > 0.99 ? 18 : 20
+      }
+    }
+  },
+
+  'cyber-circuit': {
+    sample(x, y, t, aspect, _s, out, col, row) {
+      // Grid-aligned silicon PCB traces & IC chip packages
+      const gx = fract(x * 5.2)
+      const gy = fract(y * 5.2)
+      const cxCell = Math.floor(x * 5.2)
+      const cyCell = Math.floor(y * 5.2)
+      const cellId = hash2(cxCell + 11, cyCell + 37)
+
+      // IC chip pads sitting on left & right wings
+      const inChipZone = (x < aspect * 0.28 || x > aspect * 0.72) && cellId > 0.70
+      if (inChipZone && gx > 0.22 && gx < 0.78 && gy > 0.22 && gy < 0.78) {
+        const isEdge = gx < 0.30 || gx > 0.70 || gy < 0.30 || gy > 0.70
+        out.solid = true
+        out.v = isEdge ? 0.85 : 0.45
+        out.c = isEdge ? 2 : 0
+        out.g = isEdge ? 7 : 10
+        return
+      }
+
+      // Orthogonal copper/cyan PCB traces
+      const onHTrace = Math.abs(gy - 0.5) < 0.085 && cellId > 0.24
+      const onVTrace = Math.abs(gx - 0.5) < 0.085 && cellId < 0.76
+      if (onHTrace || onVTrace) {
+        const isVia = onHTrace && onVTrace
+        const pulseWave = Math.sin((onHTrace ? x : y) * 9.5 - t * (3.2 + (cxCell % 3) * 0.8) + cellId * 18)
+        const isHot = pulseWave > 0.86
+        out.v = isHot ? 0.98 : isVia ? 0.82 : 0.52
+        out.c = isHot ? 4 : isVia ? 3 : 1
+        out.g = isVia ? 13 : onHTrace ? 5 : 17
+      }
+    }
+  },
+
+  'bamboo-zen': {
+    prep(s, t, aspect) {
+      s.stalks = [
+        { x: 0.045 * aspect, w: 0.012 * aspect, phase: 0.3, c: 2 },
+        { x: 0.105 * aspect, w: 0.015 * aspect, phase: 1.4, c: 3 },
+        { x: 0.175 * aspect, w: 0.011 * aspect, phase: 2.6, c: 1 },
+        { x: 0.245 * aspect, w: 0.013 * aspect, phase: 0.9, c: 2 },
+        { x: 0.755 * aspect, w: 0.013 * aspect, phase: 1.8, c: 2 },
+        { x: 0.825 * aspect, w: 0.011 * aspect, phase: 3.1, c: 1 },
+        { x: 0.895 * aspect, w: 0.015 * aspect, phase: 0.7, c: 3 },
+        { x: 0.955 * aspect, w: 0.012 * aspect, phase: 2.2, c: 2 }
+      ]
+      s.motes = Array.from({ length: 18 }, (_, k) => ({
+        x: wrapPos(hash2(k, 2) * aspect + t * 0.03 + 0.03 * Math.sin(t * 1.2 + k), aspect),
+        y: wrapPos(hash2(k, 6) - t * 0.025, 0.95)
+      }))
+    },
+    sample(x, y, t, _aspect, s, out) {
+      // Drifting sunlit motes across washi paper
+      for (let i = 0; i < s.motes.length; i++) {
+        if (Math.hypot(x - s.motes[i].x, y - s.motes[i].y) < 0.013) {
+          out.v = 0.85
+          out.c = 4
+          out.g = 20
+          return
+        }
+      }
+
+      // Segmented swaying bamboo stalks & sprouting leaves
+      for (let i = 0; i < s.stalks.length; i++) {
+        const st = s.stalks[i]
+        const sway = (1 - y) * 0.018 * Math.sin(t * 0.9 + st.phase)
+        const sx = st.x + sway
+        const nodeSeg = fract(y * 7.5 + i * 0.37)
+        const isNode = nodeSeg < 0.11
+
+        if (Math.abs(x - sx) < st.w) {
+          out.solid = true
+          out.v = isNode ? 0.92 : 0.74
+          out.c = isNode ? 3 : st.c
+          out.g = isNode ? 7 : 17
+          return
+        }
+
+        // Angled bamboo leaf sprays near culm nodes
+        const leafBand = fract(y * 3.75 + i * 0.5)
+        if (leafBand < 0.28) {
+          const dx = x - sx
+          const side = i % 2 === 0 ? 1 : -1
+          if (dx * side > 0 && dx * side < 0.075 && Math.abs(leafBand - dx * side * 2.2) < 0.095) {
+            out.v = 0.76
+            out.c = 1
+            out.g = side > 0 ? 16 : 15
+            return
+          }
+        }
+      }
+
+      // Quiet morning mist band at bottom
+      if (y > 0.88) {
+        const m = valueNoise2(x * 6 + t * 0.18, y * 6)
+        if (m > 0.5) {
+          out.v = (y - 0.88) * 3.2 * m
+          out.c = 0
+        }
+      }
+    }
+  },
+
+  'sunlit-dunes': {
+    sample(x, y, t, aspect, _s, out) {
+      // Warm morning solar orb in upper sky
+      const sunDist = Math.hypot(x - aspect * 0.80, y - 0.22)
+      if (sunDist < 0.078) {
+        out.solid = sunDist < 0.055
+        out.v = 0.88 - sunDist * 2.5
+        out.c = sunDist < 0.055 ? 3 : 1
+        out.g = sunDist < 0.055 ? 10 : 18
+        return
+      }
+
+      // Five sweeping layered desert dune ridges
+      for (let d = 0; d < 5; d++) {
+        const base = 0.45 + d * 0.105
+        const ridge = base + 0.055 * Math.sin(x * (2.1 + d * 0.35) + d * 1.9 + t * (0.04 + d * 0.01)) + 0.02 * Math.cos(x * 4.7 - d)
+        if (y >= ridge) {
+          const depth = y - ridge
+          const onCrest = depth < 0.022
+          const ripple = Math.sin(x * 18 + y * 36 - t * 0.9) * 0.5 + 0.5
+          out.solid = onCrest || d % 2 === 1
+          out.v = onCrest ? 0.92 : 0.42 + ripple * 0.30
+          out.c = onCrest ? 4 : d >= 3 ? 2 : d >= 1 ? 1 : 0
+          out.g = onCrest ? 7 : ripple > 0.65 ? 14 : 3
+          return
+        }
+      }
+
+      // Gentle drifting golden desert breeze grains
+      const breeze = valueNoise2(x * 11 - t * 0.9, y * 16)
+      if (y < 0.46 && breeze > 0.78) {
+        out.v = (breeze - 0.78) * 2.1
+        out.c = 0
+        out.g = 20
       }
     }
   }
@@ -3151,7 +3752,7 @@ function AppearanceSection({ prefs, engine }) {
 export default {
   id: ID,
   name: 'Abyssal Glass · Original ASCII Wallpapers',
-  description: '12 original procedural animated ASCII wallpapers with adaptive dark/light Glass UI and click-anywhere sonar ripples.',
+  description: '20 original procedural animated ASCII wallpapers with adaptive dark/light Glass UI and click-anywhere sonar ripples.',
   defaultEnabled: true,
   register(ctx) {
     const prefs = createPreferences(ctx)
